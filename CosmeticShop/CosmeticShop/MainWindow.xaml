@@ -1,0 +1,110 @@
+﻿<Window x:Class="CosmeticShop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cosmetic Shop" Height="650" Width="1100" WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <DataTemplate x:Key="ProductTemplate">
+            <Border BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="8" 
+                    Margin="10" Padding="15" Width="210" Background="White">
+                <StackPanel>
+                    <Image Source="{Binding ImagePath}" Height="130" Stretch="Uniform" Margin="0,0,0,10"/>
+                    <TextBlock Text="{Binding NameProduct}" FontWeight="Bold" FontSize="14" 
+                               TextWrapping="Wrap" Height="40" Foreground="#333"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,5">
+                        <TextBlock Text="⭐ " Foreground="Gold" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Rating, StringFormat={}{0:F1}}" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding PriceProduct, StringFormat={}{0:N2} грн}" 
+                               Foreground="#008070" FontSize="16" FontWeight="Bold" Margin="0,5"/>
+
+                    <Button Content="Купити" Click="Buy_Click" Background="#008070" Foreground="White" 
+                            Height="30" Cursor="Hand" BorderThickness="0">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="4"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid Background="#F4F4F4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Grid Background="#008070">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                <TextBlock Text="CosmeticShop" Foreground="White" FontSize="22" FontWeight="Bold" Margin="0,0,30,0"/>
+
+                <TextBox x:Name="SearchBox" Width="200" Height="30" VerticalContentAlignment="Center" 
+                         TextChanged="SearchBox_TextChanged" Margin="0,0,15,0"/>
+
+                <ComboBox x:Name="SortCombo" Width="180" Height="30" VerticalContentAlignment="Center" 
+                          SelectedIndex="0" SelectionChanged="SortCombo_SelectionChanged">
+                    <ComboBoxItem Content="Без сортування"/>
+                    <ComboBoxItem Content="За назвою (А-Я)"/>
+                    <ComboBoxItem Content="Від дорогих до дешевих"/>
+                    <ComboBoxItem Content="Від дешевих до дорогих"/>
+                    <ComboBoxItem Content="За рейтингом"/>
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,0">
+                <Button Click="OpenCart_Click" Background="White" BorderThickness="0" Margin="5" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </Button.Resources>
+                    <StackPanel Orientation="Horizontal" Margin="10,5">
+                        <TextBlock Text="Кошик 🛒 " Foreground="#008070" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding Count, StringFormat='({0})'}" Foreground="#008070" FontWeight="Bold"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Click="OpenProfile_Click" Background="#FF9800" Width="45" Height="35" BorderThickness="0" Margin="5" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </Button.Resources>
+                    <TextBlock Text="👤" Foreground="White" FontSize="20" HorizontalAlignment="Center"/>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Background="White" Margin="10">
+                <Border BorderBrush="#EEE" BorderThickness="0,0,0,1" Margin="10" Padding="0,0,0,5">
+                    <TextBlock Text="Категорії" FontWeight="Bold" FontSize="16"/>
+                </Border>
+                <Button Content="Всі товари" Click="All_Click" Margin="5" Padding="5"/>
+                <Button Content="Догляд за шкірою" Click="Skin_Click" Margin="5" Padding="5"/>
+                <Button Content="Декоративна косметика" Click="Decor_Click" Margin="5" Padding="5"/>
+                <Button Content="Для волосся" Click="Hair_Click" Margin="5" Padding="5"/>
+            </StackPanel>
+
+            <ScrollViewer Grid.Column="1">
+                <ItemsControl x:Name="ProductsList" ItemTemplate="{StaticResource ProductTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
