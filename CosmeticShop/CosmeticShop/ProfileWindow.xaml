@@ -1,0 +1,57 @@
+﻿<Window x:Class="CosmeticShop.ProfileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мій Профіль" Height="500" Width="350" WindowStartupLocation="CenterOwner">
+    <Grid Background="#F9F9F9">
+        <StackPanel Margin="30">
+            <Border Width="100" Height="100" CornerRadius="50" Background="#FF9800" Margin="0,0,0,20">
+                <TextBlock Text="👤" Foreground="White" FontSize="50" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+
+            <TextBlock Text="Особисті дані" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <TextBlock Text="Ім'я:" Foreground="#666"/>
+            <TextBlock x:Name="UserName" Text="Завантаження..." FontSize="18" FontWeight="SemiBold" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Email:" Foreground="#666"/>
+            <TextBlock x:Name="UserEmail" Text="Завантаження..." FontSize="18" FontWeight="SemiBold" Margin="0,0,0,15"/>
+
+            <Button x:Name="AdminBtn" 
+                    Content="Панель персоналу" 
+                    Click="AdminBtn_Click" 
+                    Visibility="Collapsed" 
+                    Height="40" 
+                    Background="#008070" 
+                    Foreground="White" 
+                    FontWeight="Bold"
+                    Margin="0,0,0,10">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="5"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <Button Content="Редагувати профіль" 
+                    Click="Edit_Click" 
+                    Height="40" 
+                    Background="#008070" 
+                    Foreground="White">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="5"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <Button Content="Вихід" 
+                    Click="Logout_Click" 
+                    Margin="0,10,0,0" 
+                    Height="40" 
+                    Background="Transparent" 
+                    BorderBrush="#D32F2F" 
+                    BorderThickness="1" 
+                    Foreground="#D32F2F"/>
+        </StackPanel>
+    </Grid>
+</Window>

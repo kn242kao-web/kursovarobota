@@ -1,0 +1,98 @@
+﻿<Window x:Class="CosmeticShop.AdminPanel"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Панель персоналу" Height="700" Width="1150" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#008070" Padding="15,5">
+            <DockPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Панель персоналу" Foreground="White" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="Користувач: admin | Роль: Admin" Foreground="#E1BEE7" FontSize="12"/>
+                </StackPanel>
+                <Button Content="Вихід" Click="Exit_Click" HorizontalAlignment="Right" Background="#E74C3C" Foreground="White" Width="80" Height="30" BorderThickness="0"/>
+            </DockPanel>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="5" x:Name="AdminTabs">
+            <TabItem Header="📦 Товари" Height="22" Margin="-2,-2,-2,0" VerticalAlignment="Top">
+                <Grid Background="#F4F7F6">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+                        <Button Content="+ Додати" Click="AddProduct_Click" Background="#2ECC71" Foreground="White" Width="100" Margin="0,0,10,0" Padding="5"/>
+                        <Button Content="🗑 Видалити" Click="DeleteProduct_Click" Background="#E74C3C" Foreground="White" Width="100" Padding="5"/>
+                    </StackPanel>
+                    <Border Grid.Row="1" Background="#E8F5E9" Margin="10,0,10,10" Padding="10" CornerRadius="5">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Постачальник:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <ComboBox x:Name="PostachCombo" Width="180" SelectionChanged="Filter_Changed"/>
+                            <Button Content="↻ Скинути" Background="#F39C12" Foreground="White" Margin="10,0,0,0" Width="80" Click="Reset_Click"/>
+                        </StackPanel>
+                    </Border>
+                    <DataGrid Grid.Row="2" x:Name="AdminProductsGrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Product_id}" Width="40"/>
+                            <DataGridTextColumn Header="Назва" Binding="{Binding NameProduct}" Width="2*"/>
+                            <DataGridTextColumn Header="Ціна" Binding="{Binding PriceProduct}" Width="80"/>
+                            <DataGridTextColumn Header="Залишок" Binding="{Binding StockQuantityProduct}" Width="80"/>
+                            <DataGridTextColumn Header="Категорія" Binding="{Binding NameCategory}" Width="100"/>
+                            <DataGridTextColumn Header="Постачальник" Binding="{Binding NamePostProduct}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="📋 Замовлення">
+                <DataGrid x:Name="OrdersGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="10"/>
+            </TabItem>
+
+            <TabItem Header="👥 Покупці">
+                <DataGrid x:Name="CustomersGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="10"/>
+            </TabItem>
+
+            <TabItem Header="📂 Категорії">
+                <DataGrid x:Name="CategoriesGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="10"/>
+            </TabItem>
+
+            <TabItem Header="🚛 Постачальники">
+                <DataGrid x:Name="SuppliersGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="10"/>
+            </TabItem>
+
+            <TabItem Header="⭐ Відгуки">
+                <DataGrid x:Name="ReviewsGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="10"/>
+            </TabItem>
+
+            <TabItem Header="📊 Звіти">
+                <Grid Background="#F4F7F6">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="#E3F2FD" Margin="10" Padding="15" CornerRadius="5">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Період з:" VerticalAlignment="Center" Margin="0,0,5,0" FontWeight="Bold"/>
+                            <DatePicker x:Name="DateFrom" Width="120" Margin="0,0,10,0"/>
+                            <TextBlock Text="до:" VerticalAlignment="Center" Margin="0,0,5,0" FontWeight="Bold"/>
+                            <DatePicker x:Name="DateTo" Width="120" Margin="0,0,20,0"/>
+
+                            <Button Content="📈 Звіт по періоду" Click="PeriodReport_Click" Background="#4CAF50" Foreground="White" Padding="10,5" Margin="0,0,10,0"/>
+                            <Button Content="🔢 Статистика товарів" Click="ProductStats_Click" Background="#2196F3" Foreground="White" Padding="10,5" Margin="0,0,10,0"/>
+                            <Button Content="👥 Топ-10 покупців" Click="TopCustomers_Click" Background="#9C27B0" Foreground="White" Padding="10,5"/>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="1" x:Name="ReportsGrid" AutoGenerateColumns="True" IsReadOnly="True" Margin="10" Background="White"/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

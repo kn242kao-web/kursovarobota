@@ -1,0 +1,67 @@
+﻿<Window x:Class="CosmeticShop.AddProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Додати Товар" Height="650" Width="450" WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,10,0,3"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="5,0"/>
+            <Setter Property="BorderBrush" Value="#CCC"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#F9F9F9">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+
+                <TextBlock Text="Назва:"/>
+                <TextBox x:Name="NameInput" Text="Введіть назву товару" Foreground="Gray" GotFocus="Input_GotFocus" LostFocus="Input_LostFocus"/>
+
+                <TextBlock Text="Ціна:"/>
+                <TextBox x:Name="PriceInput" Text="150" Foreground="Gray" GotFocus="Input_GotFocus" LostFocus="Input_LostFocus"/>
+
+                <TextBlock Text="Залишок:"/>
+                <TextBox x:Name="StockInput" Text="10" Foreground="Gray" GotFocus="Input_GotFocus" LostFocus="Input_LostFocus"/>
+
+                <TextBlock Text="Опис:"/>
+                <TextBox x:Name="DescInput" Height="80" TextWrapping="Wrap" AcceptsReturn="True" Text="Опис товару" Foreground="Gray" GotFocus="Input_GotFocus" LostFocus="Input_LostFocus" Padding="5"/>
+
+                <TextBlock Text="URL зображення:"/>
+                <TextBox x:Name="UrlInput" Text="https://images.unsplash.com/photo-" Foreground="Gray" GotFocus="Input_GotFocus" LostFocus="Input_LostFocus"/>
+
+                <TextBlock Text="Рейтинг (1-5):"/>
+                <TextBox x:Name="RatingInput" Text="4" Foreground="Gray" GotFocus="Input_GotFocus" LostFocus="Input_LostFocus"/>
+
+                <TextBlock Text="Категорія:"/>
+                <ComboBox x:Name="CategoryCombo" DisplayMemberPath="NameCategory" SelectedValuePath="Category_id"/>
+
+                <TextBlock Text="Постачальник:"/>
+                <ComboBox x:Name="PostachCombo" DisplayMemberPath="NamePostach" SelectedValuePath="NamePostach"/>
+
+                <Grid Margin="0,30,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0" x:Name="SaveBtn" Content="💾 Зберегти" Click="SaveBtn_Click" 
+                            Background="#008000" Foreground="White" Height="40" Margin="0,0,10,0" FontWeight="Bold" BorderThickness="0"/>
+
+                    <Button Grid.Column="1" x:Name="CancelBtn" Content="❌ Скасувати" Click="CancelBtn_Click" 
+                            Background="#DDD" Foreground="#333" Height="40" Margin="10,0,0,0" BorderThickness="1" BorderBrush="#CCC"/>
+                </Grid>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
